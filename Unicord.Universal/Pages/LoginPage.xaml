@@ -20,6 +20,13 @@
                     HorizontalAlignment="Stretch"
                     Style="{ThemeResource AccentButtonStyle}">
             </Button>
+
+            <Button x:Name="QrLoginButton"
+                    Content="Log in with a QR code"
+                    Click="QrLoginButton_Click"
+                    Margin="0,8,0,0"
+                    HorizontalAlignment="Stretch">
+            </Button>
         </StackPanel>
      </Grid>
 </Page>

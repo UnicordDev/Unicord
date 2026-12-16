@@ -1,0 +1,27 @@
+﻿<ContentDialog
+    x:Class="Unicord.Universal.Dialogs.EdgeCaptchaDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Style="{ThemeResource DefaultContentDialogStyle}"
+    Title="Beep Boop! Boop Beep?"
+    HorizontalAlignment="Stretch"
+    HorizontalContentAlignment="Stretch"
+    VerticalAlignment="Stretch"
+    VerticalContentAlignment="Stretch"
+    Loaded="ContentDialog_Loaded"
+    PrimaryButtonText="Continue"
+    CloseButtonText="Cancel"
+    IsPrimaryButtonEnabled="False">
+
+    <!-- The built-in WebView (EdgeHTML), for where WebView2 is missing: see EdgeCaptchaDialog.xaml.cs. -->
+    <WebView x:Name="CaptchaWebView"
+             MinWidth="300"
+             MaxWidth="500"
+             Height="520"
+             HorizontalAlignment="Stretch"
+             VerticalAlignment="Center"
+             ScriptNotify="CaptchaWebView_ScriptNotify" />
+</ContentDialog>

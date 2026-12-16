@@ -122,6 +122,8 @@
       <uap:ApplicationContentUriRules>
         <uap:Rule Type="include" Match="https://*.discord.com" WindowsRuntimeAccess="none"/>
         <uap:Rule Type="include" Match="https://discord.com" WindowsRuntimeAccess="none"/>
+        <!-- The ARM captcha page (EdgeCaptchaDialog): window.external.notify from discord.com/robots.txt. -->
+        <uap:Rule Type="include" Match="https://discord.com/robots.txt" WindowsRuntimeAccess="none"/>
         <uap:Rule Type="include" Match="https://*.discordapp.com" WindowsRuntimeAccess="none"/>
         <uap:Rule Type="include" Match="https://discordapp.com" WindowsRuntimeAccess="none"/>
       </uap:ApplicationContentUriRules>

@@ -1,0 +1,33 @@
+﻿<ContentDialog
+    x:Class="Unicord.Universal.Dialogs.QrLoginDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Log in with a QR code"
+    CloseButtonText="Cancel"
+    Style="{ThemeResource DefaultContentDialogStyle}"
+    Loaded="ContentDialog_Loaded"
+    Closed="ContentDialog_Closed">
+
+    <StackPanel MaxWidth="400">
+        <TextBlock x:Name="StatusText"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12"
+                   Text="Getting a code from Discord..." />
+
+        <!-- White behind the code, in either theme, so a phone's camera can read it. -->
+        <Border Background="White" Padding="12" HorizontalAlignment="Center" Width="240" Height="240">
+            <Grid>
+                <Image x:Name="CodeImage" Stretch="Uniform" />
+                <ProgressRing x:Name="Progress" IsActive="True" Width="48" Height="48" Foreground="Black" />
+            </Grid>
+        </Border>
+
+        <TextBlock TextWrapping="Wrap"
+                   Margin="0,12,0,0"
+                   Style="{ThemeResource CaptionTextBlockStyle}"
+                   Text="In Discord on your phone: You → the QR code icon at the top (Scan QR Code), then point it at this code. Unicord gets a session of its own, separate from any browser login." />
+    </StackPanel>
+</ContentDialog>
