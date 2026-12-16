@@ -37,6 +37,21 @@ namespace Unicord.Universal.Pages
             }
         }
 
+        private async void QrLoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new QrLoginDialog();
+            _ = dialog.ShowAsync();
+            var token = await dialog.Completion;
+
+            if (string.IsNullOrWhiteSpace(token))
+                return;
+
+            // The token is Unicord's own session and known to be good, so keep it now: a large account's first
+            // READY can take minutes on a phone, and a token kept only at READY is lost if the app closes first.
+            new PasswordVault().Add(new PasswordCredential(Constants.TOKEN_IDENTIFIER, "Default", token));
+            await TryLoginAsync(token);
+        }
+
         private async Task TryLoginAsync(string token)
         {
             Task OnReady(DiscordClient client, ReadyEventArgs e)

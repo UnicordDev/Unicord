@@ -177,9 +177,8 @@ namespace Unicord.Universal.Services
 
             await CoreApplication.MainView.Dispatcher.RunAsync(CoreDispatcherPriority.High, async () =>
             {
-                var dialog = new CaptchaRequestDialog(args.Request);
-                await dialog.ShowAsync();
-                tcs.SetResult(dialog.CaptchaResponse);
+                // EdgeCaptchaDialog on 32-bit ARM (Windows 10 Mobile), which has no WebView2; CaptchaRequestDialog elsewhere.
+                tcs.SetResult(new DiscordCaptchaResponse(await EdgeCaptchaDialog.SolveAsync(args.Request)));
             });
 
             args.SetResponse(await tcs.Task);
